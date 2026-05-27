@@ -1,0 +1,63 @@
+﻿@using WebAlmacen.Models;
+@model E_Producto 
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>VistaEditar</title>
+    <!-- bootstrap-->
+    <script src="~/Scripts/bootstrap.js"></script>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <h1> Editar Producto: @Model.Descripcion</h1>
+
+        <!-- separacion -->
+
+        <form action="/Producto/Editar" method="post">
+            <label>Descripcion</label>
+
+            <input type="hidden" name="IdProducto" value="@Model.idProducto"/>
+            <input type="text" name="Descripcion" class="form-control" value="@Model.Descripcion"  required />
+            <br />
+            <label> Precio</label>
+            <input type="text" name="Precio" class="form-control" value="@Model.Precio"  required />
+            <br />
+            <label> Fecha de Ingreso </label>
+            <input type="date" name="fechaIngreso" class="form-control" value="@Model.fechaIngreso.ToString("yyyy-MM-dd")" required />
+            <br />
+            <label> ¿Esta disponible? </label>
+            <div>
+
+                @if (Model.disponible == true)
+                {
+                    <input type="radio" name="disponible" value="true" checked required />
+                    <label>SI </label>
+                    <input type="radio" name="disponible" value="FALSE" />
+                    <label>NO </label>
+                }
+                else
+                {
+                    <input type="radio" name="disponible" value="true"  required />
+                    <label>SI </label>
+                    <input type="radio" name="disponible" value="FALSE" checked />
+                    <label>NO </label>
+                }
+
+
+
+            </div>
+            <!--BOTON PARA ENVIAR -->
+            <button type="submit" class="btn btn-dark"> Editar </button>
+        </form>
+
+
+    </div>
+</body>
+</html>
